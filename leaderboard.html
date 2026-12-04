@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>PAT Leaderboards: RoboVoLo and LIBERO-MAX Lite</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* The PAT project page's leaderboard page: index.html's look (warm ground, white cards, grey hairlines, orange accents,
+   Times), one centred 1100px column. Two benchmarks without an official leaderboard; rows are PAT and the open-source
+   systems each benchmark's paper reports. Every number is the paper's, read from its data file; no chart is drawn. */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#111214);--card:light-dark(#ffffff,#1a1b1e);--ink:light-dark(#1f2328,#e8e8e6);--grey:light-dark(#5f6670,#a0a4aa);--rule:light-dark(#e3e0da,#2c2e33);--soft:light-dark(#f2f0ec,#202226);--foot:light-dark(#efede8,#16171a);--pat:#eb6834;--pat-ink:light-dark(#c4501f,#f08a5d);--ours:light-dark(#fdf0eb,#2e1f17);--shadow:0 1px 2px rgba(20,20,20,.04),0 4px 16px rgba(20,20,20,.06)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Times New Roman",Tinos,Times,serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11}
+a{color:var(--ink)}
+a:hover{color:var(--pat-ink)}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px;position:relative}
+nav .menu,nav .act{display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--pat-ink)}
+nav .title{position:absolute;left:50%;transform:translateX(-50%);font-size:28px;font-weight:700;letter-spacing:1px;color:var(--pat)}
+h1,h2,h3{font-weight:400;line-height:1.2;margin:0 0 14px}
+h2{font-size:28px;text-wrap:balance}
+p{margin:0 0 14px}
+section{margin-block:52px}
+.hero{border:1px solid var(--rule);border-radius:14px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--pat) 9%,var(--card)) 0%,var(--card) 70%);box-shadow:var(--shadow);border-top:3px solid var(--pat);padding:44px 28px 40px;margin-block:32px 28px;text-align:center}
+.hero h1{font-size:clamp(30px,4vw,42px);text-wrap:balance;margin-bottom:14px}
+.hero p{max-width:46em;margin:0 auto;color:var(--grey);font-size:18px}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 22px;font:inherit;font-size:18px;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:999px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn:hover,.btn:focus-visible{border-color:var(--pat);color:var(--pat-ink);outline:none}
+.btn.primary{background:var(--pat);border-color:var(--pat);color:#fff}
+.btn.primary:hover,.btn.primary:focus-visible{background:#d85a28;border-color:#d85a28;color:#fff}
+figure{margin:0}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.num{display:block;border:1px solid var(--pat);border-radius:10px;background:color-mix(in srgb,var(--pat) 7%,var(--card));box-shadow:var(--shadow);padding:18px;text-align:center;text-decoration:none;color:var(--ink)}
+.num b{display:block;font-size:44px;line-height:1.1;color:var(--pat)}
+.num span{display:block;color:var(--grey)}
+.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:8px}
+.frame{background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.frame .img{display:flex;gap:2px;aspect-ratio:1.8;overflow:hidden;background:#000}
+.frame img{flex:1;width:100%;height:100%;min-height:0;object-fit:cover;display:block}
+.frame figcaption{padding:8px 12px 10px;font-size:14px;color:var(--grey);line-height:1.4}
+.frame q{font-style:italic;color:var(--ink)}
+.cap{font-size:15px;color:var(--grey);margin-top:8px;line-height:1.5}
+.tabwrap{overflow-x:auto;margin-top:12px;background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow)}
+.ptab{border-collapse:collapse;border-style:hidden;width:100%;font-size:16px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ptab th,.ptab td{border:1px solid var(--rule);padding:7px 10px;text-align:center}
+.ptab thead th{background:var(--soft);font-weight:700}
+.ptab thead th.key{color:var(--pat-ink)}
+.ptab thead th.sys{text-align:left}
+.ptab tbody th{text-align:left;font-weight:400}
+.ptab tbody th .sub{display:block;font-size:14px;color:var(--grey);white-space:normal;min-width:14em}
+.ptab td.rk{width:3.5em;color:var(--grey)}
+.ptab tr.ours>*{background:var(--ours)}
+.ptab tr.ours>td.rk{box-shadow:inset 3px 0 0 var(--pat);color:var(--pat-ink);font-weight:700}
+.ptab tr.ours>th{font-weight:700}
+.ptab tr.ours>th .sub{font-weight:400}
+.ptab tbody tr:not(.ours):hover>*{background:var(--soft)}
+.ptab u{text-underline-offset:3px}
+footer{background:var(--foot);border-top:1px solid var(--rule);margin-top:64px;padding-block:28px 36px;text-align:center;color:var(--grey)}
+footer p{margin:0;font-style:italic;font-size:18px}
+footer a{color:var(--grey);text-decoration:none}
+@media(max-width:1000px){nav .title{position:static;transform:none;font-size:24px}nav .menu{display:none}}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}.hero{padding:30px 16px}h2{font-size:24px}.ptab{font-size:14px}.ptab th,.ptab td{padding:6px 7px}.num b{font-size:36px}.btn{font-size:16px;padding:8px 16px}}
+</style>
+
+<nav class="gut">
+  <div class="wrap">
+    <div class="menu"><a href="#robovolo">RoboVoLo</a><a href="#libero-max">LIBERO-MAX Lite</a></div>
+    <a class="title" href="index.html">PAT</a>
+    <div class="act"><a href="index.html">Project page</a></div>
+  </div>
+</nav>
+
+<main class="gut">
+<div class="wrap">
+
+<header class="hero">
+  <h1>PAT Leaderboards</h1>
+  <p>RoboVoLo and LIBERO-MAX Lite have no official leaderboard. We rank PAT among the open-source systems that each benchmark's paper reports, under that benchmark's protocol.</p>
+  <div class="btns">
+    <a class="btn primary" href="#robovolo">RoboVoLo</a><a class="btn" href="#libero-max">LIBERO-MAX Lite</a><a class="btn" href="index.html">Project page</a>
+  </div>
+</header>
+
+<div class="nums">
+  <a class="num" href="#robovolo"><b>1st</b><span>RoboVoLo, Overall: 33.9%</span><span>of 7 open-source systems</span></a>
+  <a class="num" href="#libero-max"><b>1st</b><span>LIBERO-MAX Lite, Dynamic: 69.8%</span><span>of 15 systems</span></a>
+</div>
+
+<section id="robovolo">
+  <h2>RoboVoLo: PAT ranks first among open-source systems, overall and in every suite</h2>
+  <div class="duo">
+    <div>
+      <p>Success rate (%) on RoboVoLo's four suites, three episodes per task from each task's default scene, as in the VoLo paper; <em>Overall</em> pools the four suites by episode.</p>
+      <p>No RoboVoLo task is used to train PAT: its VLA self-bootstraps on generated RoboLab tasks.</p>
+    </div>
+    <figure class="frame">
+      <div class="img"><img loading="lazy" alt="" src="fig/tasks/0.jpg" style="object-position:50% 60%"></div>
+      <figcaption>A RoboVoLo task with a world-knowledge instruction: <q>Stack the first three elements of the periodic table in order of atomic number, lowest on the bottom</q></figcaption>
+    </figure>
+  </div>
+  <div class="tabwrap">
+<table class="ptab lb">
+<thead><tr><th>Rank</th><th class="sys">System</th><th class="key">Overall</th><th>Common Sense</th><th>Memory</th><th>Complex Ref.</th><th>World Know.</th></tr></thead>
+<tbody>
+<tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.9</b></td><td><b>56.3</b></td><td><b>27.8</b></td><td><b>36.5</b></td><td><b>14.6</b></td></tr>
+<tr><td class="rk">2</td><th>VoLo (Qwen3-VL-8B)<sup>†</sup><span class="sub">zero-shot Qwen3-VL-8B orchestrator + π<sub>0.5</sub></span></th><td><u>19.9</u></td><td><u>33.3</u></td><td>19.0</td><td><u>19.8</u></td><td>8.3</td></tr>
+<tr><td class="rk">3</td><th>π<sub>0.5</sub><sup>†</sup></th><td>12.6</td><td>11.1</td><td>13.1</td><td>16.7</td><td><u>9.4</u></td></tr>
+<tr><td class="rk">4</td><th>MolmoBot<sup>†</sup></th><td>9.3</td><td>6.7</td><td><u>22.6</u></td><td>5.2</td><td>4.2</td></tr>
+<tr><td class="rk">5</td><th>DreamZero<sup>†</sup></th><td>8.8</td><td>13.3</td><td>15.9</td><td>4.2</td><td>3.1</td></tr>
+<tr><td class="rk">6</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>4.6</td><td>3.3</td><td>8.3</td><td>7.3</td><td>0.0</td></tr>
+<tr><td class="rk">7</td><th>MolmoAct2<sup>†</sup></th><td>3.8</td><td>3.3</td><td>9.5</td><td>2.1</td><td>1.0</td></tr>
+</tbody>
+</table>
+  </div>
+  <p class="cap">Ranked by <em>Overall</em>. Bold, underline: best, second best per column. †: reported by the VoLo paper (<a href="https://arxiv.org/abs/2606.07723v1">arXiv 2606.07723</a>); PAT: our runs under the same protocol.</p>
+</section>
+
+<section id="libero-max">
+  <h2>LIBERO-MAX Lite: PAT ranks first, on the original tasks and under a mid-execution change</h2>
+  <div class="duo">
+    <div>
+      <p>Success rate (%) on Lite's 800 case pairs. <em>Base</em> runs the original task; <em>Dynamic</em> starts from the same state and changes the scene once during execution: the target or the container moves, the camera shifts, the lighting changes or image noise appears. PAT outperforms all 14 policies the LIBERO-MAX paper reports, each run with its released LIBERO weights.</p>
+      <p>PAT's VLA is π<sub>0.5</sub> from its LIBERO checkpoint, self-bootstrapped on perturbed instances generated apart from the evaluation cases.</p>
+    </div>
+    <figure class="frame">
+      <div class="img"><img loading="lazy" alt="" src="fig/tasks/6.jpg" style="object-position:50% 60%"><img loading="lazy" alt="" src="fig/tasks/6-after.jpg" style="object-position:50% 60%"></div>
+      <figcaption>One LIBERO-MAX Lite case before and after its mid-episode change: <q>place the container holding fermented grape drink on the upper storage unit</q></figcaption>
+    </figure>
+  </div>
+  <div class="tabwrap">
+<table class="ptab lb">
+<thead><tr><th>Rank</th><th class="sys">System</th><th class="key">Dynamic</th><th>Base</th></tr></thead>
+<tbody>
+<tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>69.8</b></td><td><b>82.0</b></td></tr>
+<tr><td class="rk">2</td><th>MolmoAct2<sup>†</sup></th><td><u>68.5</u></td><td><u>79.5</u></td></tr>
+<tr><td class="rk">3</td><th>π<sub>0.5</sub><sup>†</sup></th><td>65.1</td><td>79.3</td></tr>
+<tr><td class="rk">4</td><th>DM0.5<sup>†</sup></th><td>63.6</td><td>79.4</td></tr>
+<tr><td class="rk">5</td><th>Cosmos Policy<sup>†</sup></th><td>58.6</td><td>76.1</td></tr>
+<tr><td class="rk">6</td><th>HiMem-WAM<sup>†</sup></th><td>58.0</td><td>72.5</td></tr>
+<tr><td class="rk">7</td><th>Xiaomi-Robotics-0<sup>†</sup></th><td>53.5</td><td>70.6</td></tr>
+<tr><td class="rk">8</td><th>VLA-JEPA<sup>†</sup></th><td>53.4</td><td>72.5</td></tr>
+<tr><td class="rk">9</td><th>GR00T N1.7<sup>†</sup></th><td>51.4</td><td>69.3</td></tr>
+<tr><td class="rk">10</td><th>OpenVLA-OFT<sup>†</sup></th><td>45.0</td><td>64.3</td></tr>
+<tr><td class="rk">11</td><th>X-VLA<sup>†</sup></th><td>39.4</td><td>62.0</td></tr>
+<tr><td class="rk">12</td><th>Light-WAM<sup>†</sup></th><td>38.5</td><td>55.3</td></tr>
+<tr><td class="rk">12</td><th>DiT4DiT<sup>†</sup></th><td>38.5</td><td>65.5</td></tr>
+<tr><td class="rk">14</td><th>Fast-WAM<sup>†</sup></th><td>24.0</td><td>41.4</td></tr>
+<tr><td class="rk">15</td><th>SmolVLA<sup>†</sup></th><td>15.3</td><td>25.6</td></tr>
+</tbody>
+</table>
+  </div>
+  <p class="cap">Ranked by <em>Dynamic</em>. Bold, underline: best, second best per column. †: reported by the LIBERO-MAX paper (<a href="https://arxiv.org/abs/2609.36518v1">arXiv 2609.36518</a>); PAT: our runs under the same protocol.</p>
+</section>
+
+</div>
+</main>
+
+<footer class="gut"><div class="wrap"><p><a href="index.html">PAT: a local physical agent that teaches its own VLA.</a></p></div></footer>
