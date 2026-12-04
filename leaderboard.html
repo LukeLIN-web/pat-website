@@ -7,8 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* The PAT project page's leaderboard page: index.html's look (warm ground, white cards, grey hairlines, orange accents,
-   Times), one centred 1100px column. Two benchmarks without an official leaderboard; rows are PAT and the open-source
-   systems each benchmark's paper reports. Every number is the paper's, read from its data file; no chart is drawn. */
+   Times), one centred 1100px column. Two benchmarks without an official leaderboard; rows are PAT and the systems
+   each benchmark's paper reports, agents with a closed-model orchestrator listed apart. Every number is the paper's, read from its data file; no chart is drawn. */
 :root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#111214);--card:light-dark(#ffffff,#1a1b1e);--ink:light-dark(#1f2328,#e8e8e6);--grey:light-dark(#5f6670,#a0a4aa);--rule:light-dark(#e3e0da,#2c2e33);--soft:light-dark(#f2f0ec,#202226);--foot:light-dark(#efede8,#16171a);--pat:#eb6834;--pat-ink:light-dark(#c4501f,#f08a5d);--ours:light-dark(#fdf0eb,#2e1f17);--shadow:0 1px 2px rgba(20,20,20,.04),0 4px 16px rgba(20,20,20,.06)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -87,19 +87,19 @@ footer a{color:var(--grey);text-decoration:none}
 
 <header class="hero">
   <h1>PAT Leaderboards</h1>
-  <p>RoboVoLo and LIBERO-MAX Lite have no official leaderboard. We rank PAT among the open-source systems that each benchmark's paper reports, under that benchmark's protocol; systems that query a closed model are not ranked, as in the paper's Table 1.</p>
+  <p>RoboVoLo and LIBERO-MAX Lite have no official leaderboard. We rank PAT among the systems that each benchmark's paper reports, under that benchmark's protocol; agents whose orchestrator is a closed model are listed apart, as in the paper's Table 1.</p>
   <div class="btns">
     <a class="btn primary" href="#robovolo">RoboVoLo</a><a class="btn" href="#libero-max">LIBERO-MAX Lite</a><a class="btn" href="index.html">Project page</a>
   </div>
 </header>
 
 <div class="nums">
-  <a class="num" href="#robovolo"><b>1st</b><span>RoboVoLo, Overall: 33.9%</span><span>of 7 open-source systems</span></a>
+  <a class="num" href="#robovolo"><b>1st</b><span>RoboVoLo, Overall: 33.9%</span><span>of 9 systems</span></a>
   <a class="num" href="#libero-max"><b>1st</b><span>LIBERO-MAX Lite, Dynamic: 69.8%</span><span>of 15 systems</span></a>
 </div>
 
 <section id="robovolo">
-  <h2>RoboVoLo: PAT ranks first among open-source systems, overall and in every suite</h2>
+  <h2>RoboVoLo: PAT ranks first overall</h2>
   <div class="duo">
     <div>
       <p>Success rate (%) on RoboVoLo's four suites, three episodes per task from each task's default scene, as in the VoLo paper; <em>Overall</em> pools the four suites by episode.</p>
@@ -114,19 +114,19 @@ footer a{color:var(--grey);text-decoration:none}
 <table class="ptab lb">
 <thead><tr><th>Rank</th><th class="sys">System</th><th class="key">Overall</th><th>Common Sense</th><th>Memory</th><th>Complex Ref.</th><th>World Know.</th></tr></thead>
 <tbody>
-<tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.9</b></td><td><b>56.3</b></td><td><b>27.8</b></td><td><b>36.5</b></td><td><b>14.6</b></td></tr>
-<tr><td class="rk">2</td><th>VoLo (Qwen3-VL-8B)<sup>†</sup><span class="sub">zero-shot Qwen3-VL-8B orchestrator + π<sub>0.5</sub></span></th><td><u>19.9</u></td><td><u>33.3</u></td><td>19.0</td><td><u>19.8</u></td><td>8.3</td></tr>
-<tr><td class="rk">3</td><th>π<sub>0.5</sub><sup>†</sup></th><td>12.6</td><td>11.1</td><td>13.1</td><td>16.7</td><td><u>9.4</u></td></tr>
-<tr><td class="rk">–</td><th>TiPToP<sup>†</sup><span class="sub">task and motion planning with a closed VLM</span></th><td>12.6</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><td class="rk">–</td><th>CaP-X single<sup>†</sup><span class="sub">code as policy with a closed VLM</span></th><td>9.8</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><td class="rk">4</td><th>MolmoBot<sup>†</sup></th><td>9.3</td><td>6.7</td><td><u>22.6</u></td><td>5.2</td><td>4.2</td></tr>
-<tr><td class="rk">5</td><th>DreamZero<sup>†</sup></th><td>8.8</td><td>13.3</td><td>15.9</td><td>4.2</td><td>3.1</td></tr>
-<tr><td class="rk">6</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>4.6</td><td>3.3</td><td>8.3</td><td>7.3</td><td>0.0</td></tr>
-<tr><td class="rk">7</td><th>MolmoAct2<sup>†</sup></th><td>3.8</td><td>3.3</td><td>9.5</td><td>2.1</td><td>1.0</td></tr>
+<tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.9</b></td><td><b>56.3</b></td><td><b>27.8</b></td><td><b>36.5</b></td><td><u>14.6</u></td></tr>
+<tr><td class="rk">2</td><th>VoLo (Qwen3-VL-8B)<sup>†</sup><span class="sub">zero-shot Qwen3-VL-8B orchestrator + π<sub>0.5</sub></span></th><td><u>19.9</u></td><td><u>33.3</u></td><td>19.0</td><td>19.8</td><td>8.3</td></tr>
+<tr><td class="rk">3</td><th>π<sub>0.5</sub><sup>†</sup></th><td>12.6</td><td>11.1</td><td>13.1</td><td>16.7</td><td>9.4</td></tr>
+<tr><td class="rk">3</td><th>TiPToP<sup>†</sup><span class="sub">task and motion planning with a closed VLM</span></th><td>12.6</td><td>3.3</td><td>1.2</td><td><u>20.8</u></td><td><b>22.9</b></td></tr>
+<tr><td class="rk">5</td><th>CaP-X single<sup>†</sup><span class="sub">code as policy with a closed VLM</span></th><td>9.8</td><td>15.6</td><td>15.5</td><td>7.3</td><td>2.1</td></tr>
+<tr><td class="rk">6</td><th>MolmoBot<sup>†</sup></th><td>9.3</td><td>6.7</td><td><u>22.6</u></td><td>5.2</td><td>4.2</td></tr>
+<tr><td class="rk">7</td><th>DreamZero<sup>†</sup></th><td>8.8</td><td>13.3</td><td>15.9</td><td>4.2</td><td>3.1</td></tr>
+<tr><td class="rk">8</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>4.6</td><td>3.3</td><td>8.3</td><td>7.3</td><td>0.0</td></tr>
+<tr><td class="rk">9</td><th>MolmoAct2<sup>†</sup></th><td>3.8</td><td>3.3</td><td>9.5</td><td>2.1</td><td>1.0</td></tr>
 </tbody>
 </table>
   </div>
-  <p class="cap">Ranked by <em>Overall</em> among open-source systems; bold, underline: best, second best of the open-source rows per column. Rows ranked –: systems that query a closed VLM, not ranked and printed with <em>Overall</em> only, as in the paper's Table 1. †: reported by the VoLo paper (<a href="https://arxiv.org/abs/2606.07723v1">arXiv 2606.07723</a>); PAT: our runs under the same protocol.</p>
+  <p class="cap">Ranked by <em>Overall</em>. Bold, underline: best, second best per column. †: reported by the VoLo paper (<a href="https://arxiv.org/abs/2606.07723v1">arXiv 2606.07723</a>); PAT: our runs under the same protocol.</p>
   <h3>Agents with a closed-model orchestrator</h3>
   <p>Listed apart and not ranked, as in the paper's Table 1: the orchestrator is a closed model queried through a cloud API, while PAT runs on local open models.</p>
   <div class="tabwrap narrow">
