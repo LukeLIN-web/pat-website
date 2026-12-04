@@ -27,8 +27,8 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px;position:relative}
 nav .menu,nav .act{display:flex;gap:28px;align-items:center}
 nav a{text-decoration:none;white-space:nowrap}
-nav a:hover{color:var(--pat-ink)}
-nav .title{position:absolute;left:50%;transform:translateX(-50%);font-size:28px;font-weight:700;letter-spacing:1px;pointer-events:none;color:var(--pat)}
+nav a:hover,nav a[aria-current]{color:var(--pat-ink)}
+nav .title{position:absolute;left:50%;transform:translateX(-50%);font-size:28px;font-weight:700;letter-spacing:1px;color:var(--pat)}
 h1,h2,h3{font-weight:400;line-height:1.2;margin:0 0 14px}
 h2{font-size:28px;text-wrap:balance}
 h3{font-size:22px}
@@ -95,7 +95,7 @@ footer p{margin:0;font-style:italic;font-size:18px}
 <nav class="gut">
   <div class="wrap">
     <div class="menu"><a href="#video">Video</a><a href="#results">Results</a><a href="#real">Real robot</a></div>
-    <div class="title">PAT</div>
+    <a class="title" href="index.html">PAT</a>
     <div class="act"><a href="leaderboard.html">Leaderboard</a><a href="#bibtex">BibTeX</a></div>
   </div>
 </nav>

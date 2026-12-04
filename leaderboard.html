@@ -23,7 +23,7 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:14px;position:relative}
 nav .menu,nav .act{display:flex;gap:28px;align-items:center}
 nav a{text-decoration:none;white-space:nowrap}
-nav a:hover{color:var(--pat-ink)}
+nav a:hover,nav a[aria-current]{color:var(--pat-ink)}
 nav .title{position:absolute;left:50%;transform:translateX(-50%);font-size:28px;font-weight:700;letter-spacing:1px;color:var(--pat)}
 h1,h2,h3{font-weight:400;line-height:1.2;margin:0 0 14px}
 h2{font-size:28px;text-wrap:balance}
@@ -76,9 +76,9 @@ footer a{color:var(--grey);text-decoration:none}
 
 <nav class="gut">
   <div class="wrap">
-    <div class="menu"><a href="#robovolo">RoboVoLo</a><a href="#libero-max">LIBERO-MAX Lite</a></div>
+    <div class="menu"><a href="index.html#video">Video</a><a href="index.html#results">Results</a><a href="index.html#real">Real robot</a></div>
     <a class="title" href="index.html">PAT</a>
-    <div class="act"><a href="index.html">Project page</a></div>
+    <div class="act"><a href="leaderboard.html" aria-current="page">Leaderboard</a><a href="index.html#bibtex">BibTeX</a></div>
   </div>
 </nav>
 
