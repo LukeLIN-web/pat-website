@@ -87,7 +87,7 @@ footer a{color:var(--grey);text-decoration:none}
 
 <header class="hero">
   <h1>PAT Leaderboards</h1>
-  <p>RoboVoLo and LIBERO-MAX Lite have no official leaderboard. We rank PAT among the open-source systems that each benchmark's paper reports, under that benchmark's protocol; systems that query a closed model are listed apart, as in the paper's Table 1.</p>
+  <p>RoboVoLo and LIBERO-MAX Lite have no official leaderboard. We rank PAT among the open-source systems that each benchmark's paper reports, under that benchmark's protocol; systems that query a closed model are not ranked, as in the paper's Table 1.</p>
   <div class="btns">
     <a class="btn primary" href="#robovolo">RoboVoLo</a><a class="btn" href="#libero-max">LIBERO-MAX Lite</a><a class="btn" href="index.html">Project page</a>
   </div>
@@ -117,6 +117,8 @@ footer a{color:var(--grey);text-decoration:none}
 <tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.9</b></td><td><b>56.3</b></td><td><b>27.8</b></td><td><b>36.5</b></td><td><b>14.6</b></td></tr>
 <tr><td class="rk">2</td><th>VoLo (Qwen3-VL-8B)<sup>†</sup><span class="sub">zero-shot Qwen3-VL-8B orchestrator + π<sub>0.5</sub></span></th><td><u>19.9</u></td><td><u>33.3</u></td><td>19.0</td><td><u>19.8</u></td><td>8.3</td></tr>
 <tr><td class="rk">3</td><th>π<sub>0.5</sub><sup>†</sup></th><td>12.6</td><td>11.1</td><td>13.1</td><td>16.7</td><td><u>9.4</u></td></tr>
+<tr><td class="rk">–</td><th>TiPToP<sup>†</sup><span class="sub">task and motion planning with a closed VLM</span></th><td>12.6</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td class="rk">–</td><th>CaP-X single<sup>†</sup><span class="sub">code as policy with a closed VLM</span></th><td>9.8</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
 <tr><td class="rk">4</td><th>MolmoBot<sup>†</sup></th><td>9.3</td><td>6.7</td><td><u>22.6</u></td><td>5.2</td><td>4.2</td></tr>
 <tr><td class="rk">5</td><th>DreamZero<sup>†</sup></th><td>8.8</td><td>13.3</td><td>15.9</td><td>4.2</td><td>3.1</td></tr>
 <tr><td class="rk">6</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>4.6</td><td>3.3</td><td>8.3</td><td>7.3</td><td>0.0</td></tr>
@@ -124,17 +126,15 @@ footer a{color:var(--grey);text-decoration:none}
 </tbody>
 </table>
   </div>
-  <p class="cap">Ranked by <em>Overall</em>. Bold, underline: best, second best per column. †: reported by the VoLo paper (<a href="https://arxiv.org/abs/2606.07723v1">arXiv 2606.07723</a>); PAT: our runs under the same protocol.</p>
-  <h3>Systems that query a closed model</h3>
-  <p>Listed apart and not ranked, as in the paper's Table 1: each queries a closed model through a cloud API, while PAT runs on local open models.</p>
+  <p class="cap">Ranked by <em>Overall</em> among open-source systems; bold, underline: best, second best of the open-source rows per column. Rows ranked –: systems that query a closed VLM, not ranked and printed with <em>Overall</em> only, as in the paper's Table 1. †: reported by the VoLo paper (<a href="https://arxiv.org/abs/2606.07723v1">arXiv 2606.07723</a>); PAT: our runs under the same protocol.</p>
+  <h3>Agents with a closed-model orchestrator</h3>
+  <p>Listed apart and not ranked, as in the paper's Table 1: the orchestrator is a closed model queried through a cloud API, while PAT runs on local open models.</p>
   <div class="tabwrap narrow">
 <table class="ptab lb">
 <thead><tr><th class="sys">System</th><th>Overall</th></tr></thead>
 <tbody>
 <tr><th>Claude Opus 4.6<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + π<sub>0.5</sub>, VoLo's default</span></th><td>41.8</td></tr>
 <tr><th>GPT-5.5<span class="sub">GPT-5.5 orchestrator + π<sub>0.5</sub></span></th><td>36.8</td></tr>
-<tr><th>TiPToP<sup>†</sup><span class="sub">task and motion planning with a closed VLM</span></th><td>12.6</td></tr>
-<tr><th>CaP-X single<sup>†</sup><span class="sub">code as policy with a closed VLM</span></th><td>9.8</td></tr>
 </tbody>
 </table>
   </div>
