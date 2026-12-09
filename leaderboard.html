@@ -96,7 +96,7 @@ footer a{color:var(--grey);text-decoration:none}
 <div class="nums">
   <a class="num" href="#robovolo"><b>1st</b><span>RoboVoLo, Overall: 33.9%</span><span>of 9 systems</span></a>
   <a class="num" href="#libero-max"><b>1st</b><span>LIBERO-MAX Lite, Dynamic: 69.8%</span><span>of 15 systems</span></a>
-  <a class="num" href="#robolab-120"><b>1st</b><span>RoboLab-120: 33.3%</span><span>of 7 systems</span></a>
+  <a class="num" href="#robolab-120"><b>1st</b><span>RoboLab-120: 33.3%</span><span>of 8 systems</span></a>
 </div>
 
 <section id="robovolo">
@@ -178,10 +178,10 @@ footer a{color:var(--grey);text-decoration:none}
 </section>
 
 <section id="robolab-120">
-  <h2>RoboLab-120: PAT ranks first, far ahead of Fast-RUA on the same 27B model</h2>
+  <h2>RoboLab-120: PAT ranks first, above VoLo with a closed model and Fast-RUA with the same 27B model</h2>
   <div class="duo">
     <div>
-      <p>PAT ranks first among the systems of the paper's Table 1 and Fast-RUA (<a href="https://arxiv.org/abs/2612.06021v1">arXiv 2612.06021</a>), an open robot-use agent built, like PAT's orchestrator, on Qwen3.8-27B. On the same episodes PAT succeeds 35.8% of the time against Fast-RUA's 14.2% (p &lt; 0.001); its model spends 69.6 s per episode on one L40S against Fast-RUA's 185.8 s on one H100, and generates 553 tokens against 5560.</p>
+      <p>PAT ranks first among the systems of the paper's Table 1, including VoLo with a closed-model orchestrator, and Fast-RUA (<a href="https://arxiv.org/abs/2612.06021v1">arXiv 2612.06021</a>), an open robot-use agent built, like PAT's orchestrator, on Qwen3.8-27B. On the same episodes PAT succeeds 35.8% of the time against Fast-RUA's 14.2% (p &lt; 0.001); its model spends 69.6 s per episode on one L40S against Fast-RUA's 185.8 s on one H100, and generates 553 tokens against 5560.</p>
     </div>
     <figure class="frame">
       <div class="img"><img loading="lazy" alt="" src="fig/tasks/2.jpg" style="object-position:50% 60%"></div>
@@ -193,27 +193,17 @@ footer a{color:var(--grey);text-decoration:none}
 <thead><tr><th>Rank</th><th class="sys">System</th><th class="key">Success</th><th>27B model time (s)</th><th>27B tokens generated</th></tr></thead>
 <tbody>
 <tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.3</b></td><td><b>69.6</b></td><td><b>553</b></td></tr>
-<tr><td class="rk">2</td><th>π<sub>0.5</sub><sup>†</sup></th><td><u>28.0</u></td><td>–</td><td>–</td></tr>
-<tr><td class="rk">3</td><th>DreamZero<sup>†</sup></th><td>25.7</td><td>–</td><td>–</td></tr>
-<tr><td class="rk">4</td><th>π<sub>0.5</sub> alone<span class="sub">our run</span></th><td>23.9</td><td>–</td><td>–</td></tr>
-<tr><td class="rk">5</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>15.5</td><td>–</td><td>–</td></tr>
-<tr><td class="rk">6</td><th>Fast-RUA 27B-RL<sup>‡</sup></th><td>14.2</td><td><u>185.8</u></td><td><u>5560</u></td></tr>
-<tr><td class="rk">7</td><th>GR00T N1.6<sup>†</sup></th><td>7.3</td><td>–</td><td>–</td></tr>
+<tr><td class="rk">2</td><th>VoLo<sup>†</sup><span class="sub">closed-model orchestrator, not named in its leaderboard entry; VoLo's default is Claude Opus 4.6</span></th><td><u>28.3</u></td><td>–</td><td>–</td></tr>
+<tr><td class="rk">3</td><th>π<sub>0.5</sub><sup>†</sup></th><td>28.0</td><td>–</td><td>–</td></tr>
+<tr><td class="rk">4</td><th>DreamZero<sup>†</sup></th><td>25.7</td><td>–</td><td>–</td></tr>
+<tr><td class="rk">5</td><th>π<sub>0.5</sub> alone<span class="sub">our run</span></th><td>23.9</td><td>–</td><td>–</td></tr>
+<tr><td class="rk">6</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>15.5</td><td>–</td><td>–</td></tr>
+<tr><td class="rk">7</td><th>Fast-RUA 27B-RL<sup>‡</sup></th><td>14.2</td><td><u>185.8</u></td><td><u>5560</u></td></tr>
+<tr><td class="rk">8</td><th>GR00T N1.6<sup>†</sup></th><td>7.3</td><td>–</td><td>–</td></tr>
 </tbody>
 </table>
   </div>
   <p class="cap">Success rate (%) on the 120 tasks with their default instructions and each task's own time budget. Ranked by success. Bold, underline: best, second best per column. 27B model time, 27B tokens generated: medians per episode of the seconds spent in calls to Qwen3.8-27B, queueing included, and of the tokens it generates, reasoning included, on the one episode per task that PAT and Fast-RUA share; –: no Qwen3.8-27B in the system. †: reported on RoboLab's leaderboard (<a href="https://arxiv.org/abs/2604.09860">arXiv 2604.09860</a>), ten episodes per task; PAT and π<sub>0.5</sub> alone: our runs under the same protocol, three episodes per task. ‡: our run of Fast-RUA's released checkpoint with its own code, prompt and tools under the same protocol, one episode per task, compared with PAT's episode of the same task by a two-sided exact sign test over tasks. Its release defaults to a camera layout and joint limits calibrated for its own real robot and to a randomized table height; we restore RoboLab's defaults, keep its wrist-camera depth and its own action interface, and swap the one prompt sentence that describes the camera's axes for the release's own sentence for RoboLab's default camera.</p>
-  <h3>Agents with a closed-model orchestrator</h3>
-  <p>Listed apart, as in the paper's Table 1.</p>
-  <div class="tabwrap narrow">
-<table class="ptab lb">
-<thead><tr><th class="sys">System</th><th>Success</th></tr></thead>
-<tbody>
-<tr><th>VoLo<sup>†</sup><span class="sub">orchestrator not named in its leaderboard entry; VoLo's default is Claude Opus 4.6</span></th><td>28.3</td></tr>
-</tbody>
-</table>
-  </div>
-  <p class="cap">†: reported on RoboLab's leaderboard.</p>
 </section>
 
 </div>
