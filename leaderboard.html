@@ -183,7 +183,7 @@ footer a{color:var(--grey);text-decoration:none}
   <div class="duo">
     <div>
       <p>Success rate (%) on RoboLab-120's 120 tasks with their default instructions and each task's own time budget. The rows are those of the paper's Table 1: policies reported on RoboLab's leaderboard, and our runs under the same protocol.</p>
-      <p>We add Fast-RUA (<a href="https://arxiv.org/abs/2612.06021v1">arXiv 2612.06021</a>), an open robot-use agent that, like PAT's orchestrator, builds on Qwen3.8-27B, and run its released checkpoint with its own code, prompt and tools under the same protocol.</p>
+      <p>We add Fast-RUA (<a href="https://arxiv.org/abs/2612.06021v1">arXiv 2612.06021</a>), an open robot-use agent that, like PAT's orchestrator, builds on Qwen3.8-27B, and run its released checkpoint with its own code, prompt and tools under the same protocol. Both agents run Qwen3.8-27B, so we also time how long each spends in that model per episode.</p>
     </div>
     <figure class="frame">
       <div class="img"><img loading="lazy" alt="" src="fig/tasks/2.jpg" style="object-position:50% 60%"></div>
@@ -192,19 +192,19 @@ footer a{color:var(--grey);text-decoration:none}
   </div>
   <div class="tabwrap narrow">
 <table class="ptab lb">
-<thead><tr><th class="sys">System</th><th class="key">Success</th></tr></thead>
+<thead><tr><th class="sys">System</th><th class="key">Success</th><th>27B model time (s)</th></tr></thead>
 <tbody>
-<tr class="ours"><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.3</b></td></tr>
-<tr><th>π<sub>0.5</sub><sup>†</sup></th><td><u>28.0</u></td></tr>
-<tr><th>DreamZero<sup>†</sup></th><td>25.7</td></tr>
-<tr><th>π<sub>0.5</sub> alone<span class="sub">our run</span></th><td>23.9</td></tr>
-<tr><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>15.5</td></tr>
-<tr><th>Fast-RUA 27B-RL<sup>‡</sup></th><td>14.2</td></tr>
-<tr><th>GR00T N1.6<sup>†</sup></th><td>7.3</td></tr>
+<tr class="ours"><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.3</b></td><td><b>69.6</b></td></tr>
+<tr><th>π<sub>0.5</sub><sup>†</sup></th><td><u>28.0</u></td><td>–</td></tr>
+<tr><th>DreamZero<sup>†</sup></th><td>25.7</td><td>–</td></tr>
+<tr><th>π<sub>0.5</sub> alone<span class="sub">our run</span></th><td>23.9</td><td>–</td></tr>
+<tr><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>15.5</td><td>–</td></tr>
+<tr><th>Fast-RUA 27B-RL<sup>‡</sup></th><td>14.2</td><td><u>185.8</u></td></tr>
+<tr><th>GR00T N1.6<sup>†</sup></th><td>7.3</td><td>–</td></tr>
 </tbody>
 </table>
   </div>
-  <p class="cap">Sorted by success. Bold, underline: best, second best. †: reported on RoboLab's leaderboard (<a href="https://arxiv.org/abs/2604.09860">arXiv 2604.09860</a>), ten episodes per task; PAT and π<sub>0.5</sub> alone: our runs under the same protocol, three episodes per task. ‡: our run of Fast-RUA's released checkpoint under the same protocol, one episode per task; on the same episodes PAT reaches 35.8% (two-sided exact sign test over tasks, p &lt; 0.001). Its release defaults to a camera layout and joint limits calibrated for its own real robot and to a randomized table height; we restore RoboLab's defaults, keep its wrist-camera depth and its own action interface, and swap the one prompt sentence that describes the camera's axes for the release's own sentence for RoboLab's default camera.</p>
+  <p class="cap">Sorted by success. Bold, underline: best, second best per column. 27B model time: median seconds per episode spent in calls to Qwen3.8-27B, queueing included, on the one episode per task that PAT and Fast-RUA share; PAT's orchestrator is served on one L40S, Fast-RUA's model on one H100; –: no Qwen3.8-27B in the system. †: reported on RoboLab's leaderboard (<a href="https://arxiv.org/abs/2604.09860">arXiv 2604.09860</a>), ten episodes per task; PAT and π<sub>0.5</sub> alone: our runs under the same protocol, three episodes per task. ‡: our run of Fast-RUA's released checkpoint under the same protocol, one episode per task; on the same episodes PAT reaches 35.8% (two-sided exact sign test over tasks, p &lt; 0.001). Its release defaults to a camera layout and joint limits calibrated for its own real robot and to a randomized table height; we restore RoboLab's defaults, keep its wrist-camera depth and its own action interface, and swap the one prompt sentence that describes the camera's axes for the release's own sentence for RoboLab's default camera.</p>
   <h3>Agents with a closed-model orchestrator</h3>
   <p>Listed apart, as in the paper's Table 1.</p>
   <div class="tabwrap narrow">
