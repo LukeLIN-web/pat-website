@@ -113,24 +113,24 @@ footer a{color:var(--grey);text-decoration:none}
   </div>
   <div class="tabwrap">
 <table class="ptab lb">
-<thead><tr><th>Rank</th><th class="sys">System</th><th class="key">Overall</th><th>Common Sense</th><th>Memory</th><th>Complex Ref.</th><th>World Know.</th></tr></thead>
+<thead><tr><th>Rank</th><th class="sys">System</th><th>Common Sense</th><th>Memory</th><th>Complex Ref.</th><th>World Know.</th><th class="key">Overall</th></tr></thead>
 <tbody>
-<tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.9</b></td><td><b>56.3</b></td><td><b>27.8</b></td><td><b>36.5</b></td><td>14.6</td></tr>
-<tr><td class="rk">2</td><th>VoLo (Gemini-2.5-Flash)<sup>†</sup><span class="sub">Gemini-2.5-Flash orchestrator + π<sub>0.5</sub></span></th><td><u>32.0</u></td><td>45.6</td><td>26.2</td><td><b>36.5</b></td><td><u>19.8</u></td></tr>
-<tr><td class="rk">3</td><th>VoLo (π<sub>0</sub>-FAST)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + π<sub>0</sub>-FAST</span></th><td>26.2</td><td><u>50.0</u></td><td>25.0</td><td>19.8</td><td>11.5</td></tr>
-<tr><td class="rk">4</td><th>VoLo (MolmoBot)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + MolmoBot</span></th><td>24.9</td><td>37.8</td><td><u>27.4</u></td><td>19.8</td><td>15.6</td></tr>
-<tr><td class="rk">5</td><th>VoLo (DreamZero)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + DreamZero</span></th><td>21.9</td><td><u>50.0</u></td><td>10.7</td><td>13.5</td><td>13.5</td></tr>
-<tr><td class="rk">6</td><th>VoLo (Qwen3-VL-8B)<sup>†</sup><span class="sub">zero-shot Qwen3-VL-8B orchestrator + π<sub>0.5</sub></span></th><td>19.9</td><td>33.3</td><td>19.0</td><td>19.8</td><td>8.3</td></tr>
-<tr><td class="rk">7</td><th>VoLo (no VLA)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator with grasp and place primitives only</span></th><td>17.8</td><td>32.2</td><td>13.1</td><td>9.4</td><td>16.7</td></tr>
-<tr><td class="rk">8</td><th>π<sub>0.5</sub><sup>†</sup></th><td>12.6</td><td>11.1</td><td>13.1</td><td>16.7</td><td>9.4</td></tr>
-<tr><td class="rk">8</td><th>TiPToP<sup>†</sup><span class="sub">task and motion planning with a closed-source VLM; unnamed in VoLo, the TiPToP release queries Gemini Robotics-ER (no thinking)</span></th><td>12.6</td><td>3.3</td><td>1.2</td><td><u>20.8</u></td><td><b>22.9</b></td></tr>
-<tr><td class="rk">8</td><th>VoLo (MolmoAct2)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + MolmoAct2</span></th><td>12.6</td><td>30.0</td><td>10.7</td><td>3.1</td><td>7.3</td></tr>
-<tr><td class="rk">11</td><th>CaP-X single<sup>†</sup><span class="sub">code as policy with a closed-source VLM; unnamed in VoLo, the CaP-X release queries Gemini 3.1 Pro</span></th><td>9.8</td><td>15.6</td><td>15.5</td><td>7.3</td><td>2.1</td></tr>
-<tr><td class="rk">11</td><th>CaP-X ensemble<sup>†</sup><span class="sub">CaP-X single's VLM sampled at three temperatures, merged by another call</span></th><td>9.8</td><td>15.6</td><td>15.5</td><td>7.3</td><td>2.1</td></tr>
-<tr><td class="rk">13</td><th>MolmoBot<sup>†</sup></th><td>9.3</td><td>6.7</td><td>22.6</td><td>5.2</td><td>4.2</td></tr>
-<tr><td class="rk">14</td><th>DreamZero<sup>†</sup></th><td>8.8</td><td>13.3</td><td>15.9</td><td>4.2</td><td>3.1</td></tr>
-<tr><td class="rk">15</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>4.6</td><td>3.3</td><td>8.3</td><td>7.3</td><td>0.0</td></tr>
-<tr><td class="rk">16</td><th>MolmoAct2<sup>†</sup></th><td>3.8</td><td>3.3</td><td>9.5</td><td>2.1</td><td>1.0</td></tr>
+<tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>56.3</b></td><td><b>27.8</b></td><td><b>36.5</b></td><td>14.6</td><td><b>33.9</b></td></tr>
+<tr><td class="rk">2</td><th>VoLo (Gemini-2.5-Flash)<sup>†</sup><span class="sub">Gemini-2.5-Flash orchestrator + π<sub>0.5</sub></span></th><td>45.6</td><td>26.2</td><td><b>36.5</b></td><td><u>19.8</u></td><td><u>32.0</u></td></tr>
+<tr><td class="rk">3</td><th>VoLo (π<sub>0</sub>-FAST)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + π<sub>0</sub>-FAST</span></th><td><u>50.0</u></td><td>25.0</td><td>19.8</td><td>11.5</td><td>26.2</td></tr>
+<tr><td class="rk">4</td><th>VoLo (MolmoBot)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + MolmoBot</span></th><td>37.8</td><td><u>27.4</u></td><td>19.8</td><td>15.6</td><td>24.9</td></tr>
+<tr><td class="rk">5</td><th>VoLo (DreamZero)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + DreamZero</span></th><td><u>50.0</u></td><td>10.7</td><td>13.5</td><td>13.5</td><td>21.9</td></tr>
+<tr><td class="rk">6</td><th>VoLo (Qwen3-VL-8B)<sup>†</sup><span class="sub">zero-shot Qwen3-VL-8B orchestrator + π<sub>0.5</sub></span></th><td>33.3</td><td>19.0</td><td>19.8</td><td>8.3</td><td>19.9</td></tr>
+<tr><td class="rk">7</td><th>VoLo (no VLA)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator with grasp and place primitives only</span></th><td>32.2</td><td>13.1</td><td>9.4</td><td>16.7</td><td>17.8</td></tr>
+<tr><td class="rk">8</td><th>π<sub>0.5</sub><sup>†</sup></th><td>11.1</td><td>13.1</td><td>16.7</td><td>9.4</td><td>12.6</td></tr>
+<tr><td class="rk">8</td><th>TiPToP<sup>†</sup><span class="sub">task and motion planning with a closed-source VLM; unnamed in VoLo, the TiPToP release queries Gemini Robotics-ER (no thinking)</span></th><td>3.3</td><td>1.2</td><td><u>20.8</u></td><td><b>22.9</b></td><td>12.6</td></tr>
+<tr><td class="rk">8</td><th>VoLo (MolmoAct2)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + MolmoAct2</span></th><td>30.0</td><td>10.7</td><td>3.1</td><td>7.3</td><td>12.6</td></tr>
+<tr><td class="rk">11</td><th>CaP-X single<sup>†</sup><span class="sub">code as policy with a closed-source VLM; unnamed in VoLo, the CaP-X release queries Gemini 3.1 Pro</span></th><td>15.6</td><td>15.5</td><td>7.3</td><td>2.1</td><td>9.8</td></tr>
+<tr><td class="rk">11</td><th>CaP-X ensemble<sup>†</sup><span class="sub">CaP-X single's VLM sampled at three temperatures, merged by another call</span></th><td>15.6</td><td>15.5</td><td>7.3</td><td>2.1</td><td>9.8</td></tr>
+<tr><td class="rk">13</td><th>MolmoBot<sup>†</sup></th><td>6.7</td><td>22.6</td><td>5.2</td><td>4.2</td><td>9.3</td></tr>
+<tr><td class="rk">14</td><th>DreamZero<sup>†</sup></th><td>13.3</td><td>15.9</td><td>4.2</td><td>3.1</td><td>8.8</td></tr>
+<tr><td class="rk">15</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>3.3</td><td>8.3</td><td>7.3</td><td>0.0</td><td>4.6</td></tr>
+<tr><td class="rk">16</td><th>MolmoAct2<sup>†</sup></th><td>3.3</td><td>9.5</td><td>2.1</td><td>1.0</td><td>3.8</td></tr>
 </tbody>
 </table>
   </div>
