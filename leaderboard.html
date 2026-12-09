@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<title>PAT Leaderboards: RoboVoLo and LIBERO-MAX Lite</title>
+<title>PAT Leaderboards: RoboVoLo, LIBERO-MAX Lite and RoboLab-120</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,9 +87,9 @@ footer a{color:var(--grey);text-decoration:none}
 
 <header class="hero">
   <h1>PAT Leaderboards</h1>
-  <p>RoboVoLo and LIBERO-MAX Lite have no official leaderboard. We rank PAT among the systems that each benchmark's paper reports, under that benchmark's protocol; agents whose orchestrator is a closed model are listed apart, as in the paper's Table 1.</p>
+  <p>RoboVoLo and LIBERO-MAX Lite have no official leaderboard. We rank PAT among the systems that each benchmark's paper reports, under that benchmark's protocol; agents whose orchestrator is a closed model are listed apart, as in the paper's Table 1. On RoboLab-120 we compare PAT with Fast-RUA, an open robot-use agent also built on Qwen3.8-27B, running both under the same protocol.</p>
   <div class="btns">
-    <a class="btn primary" href="#robovolo">RoboVoLo</a><a class="btn" href="#libero-max">LIBERO-MAX Lite</a><a class="btn" href="index.html">Project page</a>
+    <a class="btn primary" href="#robovolo">RoboVoLo</a><a class="btn" href="#libero-max">LIBERO-MAX Lite</a><a class="btn" href="#robolab-120">RoboLab-120</a><a class="btn" href="index.html">Project page</a>
   </div>
 </header>
 
@@ -176,6 +176,31 @@ footer a{color:var(--grey);text-decoration:none}
 </table>
   </div>
   <p class="cap">Ranked by <em>Dynamic</em>. Bold, underline: best, second best per column. †: reported by the LIBERO-MAX paper (<a href="https://arxiv.org/abs/2609.36518v1">arXiv 2609.36518</a>); PAT: our runs under the same protocol.</p>
+</section>
+
+<section id="robolab-120">
+  <h2>RoboLab-120: PAT outperforms Fast-RUA under the same protocol</h2>
+  <div class="duo">
+    <div>
+      <p>Success rate (%) on RoboLab-120's 120 tasks, one episode per task (episode 0), with each task's own time budget. Fast-RUA (<a href="https://arxiv.org/abs/2612.06021v1">arXiv 2612.06021</a>) trains Qwen3.8-27B with SFT and RL to write Python that calls perception and motion tools; PAT's orchestrator is also a Qwen3.8-27B. We run Fast-RUA's released 27B-RL checkpoint with its own code, prompt and tools on the same tasks and initial states as PAT.</p>
+      <p>PAT succeeds on 33 tasks where Fast-RUA fails, and Fast-RUA on 7 where PAT fails (two-sided exact sign test over tasks, p &lt; 0.001).</p>
+    </div>
+    <figure class="frame">
+      <div class="img"><img loading="lazy" alt="" src="fig/tasks/2.jpg" style="object-position:50% 60%"></div>
+      <figcaption>A RoboLab-120 task: <q>Put the red hammer and black hammer in the left bin</q></figcaption>
+    </figure>
+  </div>
+  <div class="tabwrap narrow">
+<table class="ptab lb">
+<thead><tr><th class="sys">System</th><th class="key">Success</th></tr></thead>
+<tbody>
+<tr class="ours"><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>35.8</b></td></tr>
+<tr><th>π<sub>0.5</sub> alone</th><td><u>24.2</u></td></tr>
+<tr><th>Fast-RUA 27B-RL<span class="sub">Qwen3.8-27B trained to write code that calls perception and motion tools, no VLA</span></th><td>14.2</td></tr>
+</tbody>
+</table>
+  </div>
+  <p class="cap">Bold, underline: best, second best. All rows: our runs under the same protocol, on RoboLab's default cameras, table height and joint limits. Fast-RUA's release defaults to a camera layout and joint limits calibrated for its own real robot and to a randomized table height; we restore RoboLab's defaults, keep its wrist-camera depth and its own action interface, and swap the one prompt sentence that describes the camera's axes for the release's own sentence for RoboLab's default camera. PAT's 33.3% in the paper's Table 1 averages episodes 0–2.</p>
 </section>
 
 </div>
