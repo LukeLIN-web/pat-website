@@ -178,10 +178,10 @@ footer a{color:var(--grey);text-decoration:none}
 </section>
 
 <section id="robolab-120">
-  <h2>RoboLab-120: PAT ranks first, above VoLo with a closed model and Fast-RUA with the same 27B model</h2>
+  <h2>RoboLab-120: PAT ranks first, above VoLo with a closed model</h2>
   <div class="duo">
     <div>
-      <p>PAT ranks first among the systems of the paper's Table 1, including VoLo with a closed-model orchestrator, and Fast-RUA (<a href="https://arxiv.org/abs/2612.06021v1">arXiv 2612.06021</a>), an open robot-use agent built, like PAT's orchestrator, on Qwen3.8-27B. On the same episodes PAT succeeds 35.8% of the time against Fast-RUA's 14.2% (p &lt; 0.001).</p>
+      <p>PAT ranks first among the systems of the paper's Table 1, including VoLo with a closed-model orchestrator, and Fast-RUA (<a href="https://arxiv.org/abs/2612.06021v1">arXiv 2612.06021</a>), an open robot-use agent built, like PAT's orchestrator, on Qwen3.8-27B.</p>
     </div>
     <figure class="frame">
       <div class="img"><img loading="lazy" alt="" src="fig/tasks/2.jpg" style="object-position:50% 60%"></div>
@@ -203,7 +203,7 @@ footer a{color:var(--grey);text-decoration:none}
 </tbody>
 </table>
   </div>
-  <p class="cap">Success rate (%) on the 120 tasks with their default instructions and each task's own time budget. Ranked by success. Bold, underline: best, second best. †: reported on RoboLab's leaderboard (<a href="https://arxiv.org/abs/2604.09860">arXiv 2604.09860</a>), ten episodes per task; PAT and π<sub>0.5</sub> alone: our runs under the same protocol, three episodes per task. ‡: our run of Fast-RUA's released checkpoint with its own code, prompt and tools under the same protocol, one episode per task, compared with PAT's episode of the same task by a two-sided exact sign test over tasks. Its release defaults to a camera layout and joint limits calibrated for its own real robot and to a randomized table height; we restore RoboLab's defaults, keep its wrist-camera depth and its own action interface, and swap the one prompt sentence that describes the camera's axes for the release's own sentence for RoboLab's default camera.</p>
+  <p class="cap">Success rate (%) on the 120 tasks with their default instructions and each task's own time budget. Ranked by success. Bold, underline: best, second best. †: reported on RoboLab's leaderboard (<a href="https://arxiv.org/abs/2604.09860">arXiv 2604.09860</a>), ten episodes per task; PAT and π<sub>0.5</sub> alone: our runs under the same protocol, three episodes per task. ‡: our run of Fast-RUA's released checkpoint with its own code, prompt and tools under the same protocol, one episode per task. Its release defaults to a camera layout and joint limits calibrated for its own real robot and to a randomized table height; we restore RoboLab's defaults, keep its wrist-camera depth and its own action interface, and swap the one prompt sentence that describes the camera's axes for the release's own sentence for RoboLab's default camera.</p>
 </section>
 
 </div>
