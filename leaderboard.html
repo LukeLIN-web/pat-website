@@ -38,7 +38,7 @@ section{margin-block:52px}
 .btn.primary{background:var(--pat);border-color:var(--pat);color:#fff}
 .btn.primary:hover,.btn.primary:focus-visible{background:#d85a28;border-color:#d85a28;color:#fff}
 figure{margin:0}
-.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .num{display:block;border:1px solid var(--pat);border-radius:10px;background:color-mix(in srgb,var(--pat) 7%,var(--card));box-shadow:var(--shadow);padding:18px;text-align:center;text-decoration:none;color:var(--ink)}
 .num b{display:block;font-size:44px;line-height:1.1;color:var(--pat)}
 .num span{display:block;color:var(--grey)}
@@ -71,7 +71,7 @@ footer p{margin:0;font-style:italic;font-size:18px}
 footer a{color:var(--grey);text-decoration:none}
 @media(max-width:1000px){nav .title{position:static;transform:none;font-size:24px}nav .menu{display:none}}
 @media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){body{font-size:16px}.hero{padding:30px 16px}h2{font-size:24px}.ptab{font-size:14px}.ptab th,.ptab td{padding:6px 7px}.num b{font-size:36px}.btn{font-size:16px;padding:8px 16px}}
+@media(max-width:600px){body{font-size:16px}.hero{padding:30px 16px}h2{font-size:24px}.ptab{font-size:14px}.ptab th,.ptab td{padding:6px 7px}.num b{font-size:36px}.nums{grid-template-columns:1fr}.btn{font-size:16px;padding:8px 16px}}
 </style>
 
 <nav class="gut">
@@ -87,7 +87,7 @@ footer a{color:var(--grey);text-decoration:none}
 
 <header class="hero">
   <h1>PAT Leaderboards</h1>
-  <p>RoboVoLo and LIBERO-MAX Lite have no official leaderboard. We rank PAT among the systems that each benchmark's paper reports, under that benchmark's protocol; agents whose orchestrator is a closed model are listed apart, as in the paper's Table 1. On RoboLab-120 we list the systems of the paper's Table 1 and add Fast-RUA, an open robot-use agent also built on Qwen3.8-27B, run under the same protocol.</p>
+  <p>PAT runs on local open models and ranks first on all three boards below. On RoboLab-120 it more than doubles the success rate of Fast-RUA, an agent built on the same Qwen3.8-27B, on the same episodes.</p>
   <div class="btns">
     <a class="btn primary" href="#robovolo">RoboVoLo</a><a class="btn" href="#libero-max">LIBERO-MAX Lite</a><a class="btn" href="#robolab-120">RoboLab-120</a><a class="btn" href="index.html">Project page</a>
   </div>
@@ -96,14 +96,14 @@ footer a{color:var(--grey);text-decoration:none}
 <div class="nums">
   <a class="num" href="#robovolo"><b>1st</b><span>RoboVoLo, Overall: 33.9%</span><span>of 9 systems</span></a>
   <a class="num" href="#libero-max"><b>1st</b><span>LIBERO-MAX Lite, Dynamic: 69.8%</span><span>of 15 systems</span></a>
+  <a class="num" href="#robolab-120"><b>1st</b><span>RoboLab-120: 33.3%</span><span>of 7 systems</span></a>
 </div>
 
 <section id="robovolo">
-  <h2>RoboVoLo: PAT ranks first overall</h2>
+  <h2>RoboVoLo: PAT ranks first overall, 14.0 points ahead of the next system</h2>
   <div class="duo">
     <div>
-      <p>Success rate (%) on RoboVoLo's four suites, three episodes per task from each task's default scene, as in the VoLo paper; <em>Overall</em> pools the four suites by episode.</p>
-      <p>No RoboVoLo task is used to train PAT: its VLA self-bootstraps on generated RoboLab tasks.</p>
+      <p>PAT leads overall and on three of the four suites, though no RoboVoLo task is used to train it: its VLA self-bootstraps on generated RoboLab tasks.</p>
     </div>
     <figure class="frame">
       <div class="img"><img loading="lazy" alt="" src="fig/tasks/0.jpg" style="object-position:50% 60%"></div>
@@ -126,7 +126,7 @@ footer a{color:var(--grey);text-decoration:none}
 </tbody>
 </table>
   </div>
-  <p class="cap">Ranked by <em>Overall</em>. Bold, underline: best, second best per column. †: reported by the VoLo paper (<a href="https://arxiv.org/abs/2606.07723v1">arXiv 2606.07723</a>); PAT: our runs under the same protocol.</p>
+  <p class="cap">Success rate (%), three episodes per task from each task's default scene, as in the VoLo paper. Ranked by <em>Overall</em>, which pools the four suites by episode. Bold, underline: best, second best per column. †: reported by the VoLo paper (<a href="https://arxiv.org/abs/2606.07723v1">arXiv 2606.07723</a>); PAT: our runs under the same protocol.</p>
   <h3>Agents with a closed-model orchestrator</h3>
   <p>Listed apart and not ranked, as in the paper's Table 1: the orchestrator is a closed model queried through a cloud API, while PAT runs on local open models.</p>
   <div class="tabwrap narrow">
@@ -145,8 +145,7 @@ footer a{color:var(--grey);text-decoration:none}
   <h2>LIBERO-MAX Lite: PAT ranks first, on the original tasks and under a mid-execution change</h2>
   <div class="duo">
     <div>
-      <p>Success rate (%) on Lite's 800 case pairs. <em>Base</em> runs the original task; <em>Dynamic</em> starts from the same state and changes the scene once during execution: the target or the container moves, the camera shifts, the lighting changes or image noise appears. PAT outperforms all 14 policies the LIBERO-MAX paper reports, each run with its released LIBERO weights.</p>
-      <p>PAT's VLA is π<sub>0.5</sub> from its LIBERO checkpoint, self-bootstrapped on perturbed instances generated apart from the evaluation cases.</p>
+      <p>PAT outperforms all 14 policies the LIBERO-MAX paper reports, each run with its released LIBERO weights, both on the original tasks and when the scene changes once mid-execution. Its VLA is π<sub>0.5</sub> from its LIBERO checkpoint, self-bootstrapped on perturbed instances generated apart from the evaluation cases.</p>
     </div>
     <figure class="frame">
       <div class="img"><img loading="lazy" alt="" src="fig/tasks/6.jpg" style="object-position:50% 60%"><img loading="lazy" alt="" src="fig/tasks/6-after.jpg" style="object-position:50% 60%"></div>
@@ -175,15 +174,14 @@ footer a{color:var(--grey);text-decoration:none}
 </tbody>
 </table>
   </div>
-  <p class="cap">Ranked by <em>Dynamic</em>. Bold, underline: best, second best per column. †: reported by the LIBERO-MAX paper (<a href="https://arxiv.org/abs/2609.36518v1">arXiv 2609.36518</a>); PAT: our runs under the same protocol.</p>
+  <p class="cap">Success rate (%) on Lite's 800 case pairs. <em>Base</em> runs the original task; <em>Dynamic</em> starts from the same state and changes the scene once during execution: the target or the container moves, the camera shifts, the lighting changes or image noise appears. Ranked by <em>Dynamic</em>. Bold, underline: best, second best per column. †: reported by the LIBERO-MAX paper (<a href="https://arxiv.org/abs/2609.36518v1">arXiv 2609.36518</a>); PAT: our runs under the same protocol.</p>
 </section>
 
 <section id="robolab-120">
-  <h2>RoboLab-120: PAT leads every system listed</h2>
+  <h2>RoboLab-120: PAT ranks first, far ahead of Fast-RUA on the same 27B model</h2>
   <div class="duo">
     <div>
-      <p>Success rate (%) on RoboLab-120's 120 tasks with their default instructions and each task's own time budget. The rows are those of the paper's Table 1: policies reported on RoboLab's leaderboard, and our runs under the same protocol.</p>
-      <p>We add Fast-RUA (<a href="https://arxiv.org/abs/2612.06021v1">arXiv 2612.06021</a>), an open robot-use agent that, like PAT's orchestrator, builds on Qwen3.8-27B, and run its released checkpoint with its own code, prompt and tools under the same protocol. Since the two agents share that model, we also measure how long each spends in it per episode and how many tokens it generates.</p>
+      <p>PAT ranks first among the systems of the paper's Table 1 and Fast-RUA (<a href="https://arxiv.org/abs/2612.06021v1">arXiv 2612.06021</a>), an open robot-use agent built, like PAT's orchestrator, on Qwen3.8-27B. On the same episodes PAT succeeds 35.8% of the time against Fast-RUA's 14.2% (p &lt; 0.001); its model spends 69.6 s per episode on one L40S against Fast-RUA's 185.8 s on one H100, and generates 553 tokens against 5560.</p>
     </div>
     <figure class="frame">
       <div class="img"><img loading="lazy" alt="" src="fig/tasks/2.jpg" style="object-position:50% 60%"></div>
@@ -192,19 +190,19 @@ footer a{color:var(--grey);text-decoration:none}
   </div>
   <div class="tabwrap narrow">
 <table class="ptab lb">
-<thead><tr><th class="sys">System</th><th class="key">Success</th><th>27B model time (s)</th><th>27B tokens generated</th></tr></thead>
+<thead><tr><th>Rank</th><th class="sys">System</th><th class="key">Success</th><th>27B model time (s)</th><th>27B tokens generated</th></tr></thead>
 <tbody>
-<tr class="ours"><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.3</b></td><td><b>69.6</b></td><td><b>553</b></td></tr>
-<tr><th>π<sub>0.5</sub><sup>†</sup></th><td><u>28.0</u></td><td>–</td><td>–</td></tr>
-<tr><th>DreamZero<sup>†</sup></th><td>25.7</td><td>–</td><td>–</td></tr>
-<tr><th>π<sub>0.5</sub> alone<span class="sub">our run</span></th><td>23.9</td><td>–</td><td>–</td></tr>
-<tr><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>15.5</td><td>–</td><td>–</td></tr>
-<tr><th>Fast-RUA 27B-RL<sup>‡</sup></th><td>14.2</td><td><u>185.8</u></td><td><u>5560</u></td></tr>
-<tr><th>GR00T N1.6<sup>†</sup></th><td>7.3</td><td>–</td><td>–</td></tr>
+<tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.3</b></td><td><b>69.6</b></td><td><b>553</b></td></tr>
+<tr><td class="rk">2</td><th>π<sub>0.5</sub><sup>†</sup></th><td><u>28.0</u></td><td>–</td><td>–</td></tr>
+<tr><td class="rk">3</td><th>DreamZero<sup>†</sup></th><td>25.7</td><td>–</td><td>–</td></tr>
+<tr><td class="rk">4</td><th>π<sub>0.5</sub> alone<span class="sub">our run</span></th><td>23.9</td><td>–</td><td>–</td></tr>
+<tr><td class="rk">5</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>15.5</td><td>–</td><td>–</td></tr>
+<tr><td class="rk">6</td><th>Fast-RUA 27B-RL<sup>‡</sup></th><td>14.2</td><td><u>185.8</u></td><td><u>5560</u></td></tr>
+<tr><td class="rk">7</td><th>GR00T N1.6<sup>†</sup></th><td>7.3</td><td>–</td><td>–</td></tr>
 </tbody>
 </table>
   </div>
-  <p class="cap">Sorted by success. Bold, underline: best, second best per column. 27B model time, 27B tokens generated: medians per episode of the seconds spent in calls to Qwen3.8-27B, queueing included, and of the tokens it generates, reasoning included, on the one episode per task that PAT and Fast-RUA share; PAT's orchestrator is served on one L40S, Fast-RUA's model on one H100; –: no Qwen3.8-27B in the system. †: reported on RoboLab's leaderboard (<a href="https://arxiv.org/abs/2604.09860">arXiv 2604.09860</a>), ten episodes per task; PAT and π<sub>0.5</sub> alone: our runs under the same protocol, three episodes per task. ‡: our run of Fast-RUA's released checkpoint under the same protocol, one episode per task; on the same episodes PAT reaches 35.8% (two-sided exact sign test over tasks, p &lt; 0.001). Its release defaults to a camera layout and joint limits calibrated for its own real robot and to a randomized table height; we restore RoboLab's defaults, keep its wrist-camera depth and its own action interface, and swap the one prompt sentence that describes the camera's axes for the release's own sentence for RoboLab's default camera.</p>
+  <p class="cap">Success rate (%) on the 120 tasks with their default instructions and each task's own time budget. Ranked by success. Bold, underline: best, second best per column. 27B model time, 27B tokens generated: medians per episode of the seconds spent in calls to Qwen3.8-27B, queueing included, and of the tokens it generates, reasoning included, on the one episode per task that PAT and Fast-RUA share; –: no Qwen3.8-27B in the system. †: reported on RoboLab's leaderboard (<a href="https://arxiv.org/abs/2604.09860">arXiv 2604.09860</a>), ten episodes per task; PAT and π<sub>0.5</sub> alone: our runs under the same protocol, three episodes per task. ‡: our run of Fast-RUA's released checkpoint with its own code, prompt and tools under the same protocol, one episode per task, compared with PAT's episode of the same task by a two-sided exact sign test over tasks. Its release defaults to a camera layout and joint limits calibrated for its own real robot and to a randomized table height; we restore RoboLab's defaults, keep its wrist-camera depth and its own action interface, and swap the one prompt sentence that describes the camera's axes for the release's own sentence for RoboLab's default camera.</p>
   <h3>Agents with a closed-model orchestrator</h3>
   <p>Listed apart, as in the paper's Table 1.</p>
   <div class="tabwrap narrow">
