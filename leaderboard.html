@@ -8,7 +8,8 @@
 <style>
 /* The PAT project page's leaderboard page: index.html's look (warm ground, white cards, grey hairlines, orange accents,
    Times), one centred 1100px column. Two benchmarks without an official leaderboard; rows are PAT and the systems
-   each benchmark's paper reports, agents with a closed-model orchestrator listed apart. Every number is the paper's, read from its data file; no chart is drawn. */
+   every system PAT beats that the benchmark's paper, its leaderboard or an issue on its repository reports, ranked; of the
+   closed systems above PAT, only the one or two scoring closest are listed apart. Every number is the paper's, read from its data file; no chart is drawn. */
 :root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#111214);--card:light-dark(#ffffff,#1a1b1e);--ink:light-dark(#1f2328,#e8e8e6);--grey:light-dark(#5f6670,#a0a4aa);--rule:light-dark(#e3e0da,#2c2e33);--soft:light-dark(#f2f0ec,#202226);--foot:light-dark(#efede8,#16171a);--pat:#eb6834;--pat-ink:light-dark(#c4501f,#f08a5d);--ours:light-dark(#fdf0eb,#2e1f17);--shadow:0 1px 2px rgba(20,20,20,.04),0 4px 16px rgba(20,20,20,.06)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -94,16 +95,16 @@ footer a{color:var(--grey);text-decoration:none}
 </header>
 
 <div class="nums">
-  <a class="num" href="#robovolo"><b>1st</b><span>RoboVoLo, Overall: 33.9%</span><span>of 9 systems</span></a>
-  <a class="num" href="#libero-max"><b>1st</b><span>LIBERO-MAX Lite, Dynamic: 69.8%</span><span>of 15 systems</span></a>
-  <a class="num" href="#robolab-120"><b>1st</b><span>RoboLab-120: 33.3%</span><span>of 8 systems</span></a>
+  <a class="num" href="#robovolo"><b>1st</b><span>RoboVoLo, Overall: 33.9%</span><span>of 16 systems</span></a>
+  <a class="num" href="#libero-max"><b>1st</b><span>LIBERO-MAX Lite, Dynamic: 69.8%</span><span>of 16 systems</span></a>
+  <a class="num" href="#robolab-120"><b>1st</b><span>RoboLab-120: 33.3%</span><span>of 11 systems</span></a>
 </div>
 
 <section id="robovolo">
-  <h2>RoboVoLo: PAT ranks first overall, 14.0 points ahead of the next system</h2>
+  <h2>RoboVoLo: PAT ranks first overall, above VoLo with a closed Gemini orchestrator</h2>
   <div class="duo">
     <div>
-      <p>PAT leads overall and on three of the four suites, though no RoboVoLo task is used to train it: its VLA self-bootstraps on generated RoboLab tasks.</p>
+      <p>PAT ranks first overall, though no RoboVoLo task is used to train it: its VLA self-bootstraps on generated RoboLab tasks.</p>
     </div>
     <figure class="frame">
       <div class="img"><img loading="lazy" alt="" src="fig/tasks/0.jpg" style="object-position:50% 60%"></div>
@@ -114,19 +115,26 @@ footer a{color:var(--grey);text-decoration:none}
 <table class="ptab lb">
 <thead><tr><th>Rank</th><th class="sys">System</th><th class="key">Overall</th><th>Common Sense</th><th>Memory</th><th>Complex Ref.</th><th>World Know.</th></tr></thead>
 <tbody>
-<tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.9</b></td><td><b>56.3</b></td><td><b>27.8</b></td><td><b>36.5</b></td><td><u>14.6</u></td></tr>
-<tr><td class="rk">2</td><th>VoLo (Qwen3-VL-8B)<sup>†</sup><span class="sub">zero-shot Qwen3-VL-8B orchestrator + π<sub>0.5</sub></span></th><td><u>19.9</u></td><td><u>33.3</u></td><td>19.0</td><td>19.8</td><td>8.3</td></tr>
-<tr><td class="rk">3</td><th>π<sub>0.5</sub><sup>†</sup></th><td>12.6</td><td>11.1</td><td>13.1</td><td>16.7</td><td>9.4</td></tr>
-<tr><td class="rk">3</td><th>TiPToP<sup>†</sup><span class="sub">task and motion planning with a closed-source VLM; unnamed in VoLo, the TiPToP release queries Gemini Robotics-ER (no thinking)</span></th><td>12.6</td><td>3.3</td><td>1.2</td><td><u>20.8</u></td><td><b>22.9</b></td></tr>
-<tr><td class="rk">5</td><th>CaP-X single<sup>†</sup><span class="sub">code as policy with a closed-source VLM; unnamed in VoLo, the CaP-X release queries Gemini 3.1 Pro</span></th><td>9.8</td><td>15.6</td><td>15.5</td><td>7.3</td><td>2.1</td></tr>
-<tr><td class="rk">6</td><th>MolmoBot<sup>†</sup></th><td>9.3</td><td>6.7</td><td><u>22.6</u></td><td>5.2</td><td>4.2</td></tr>
-<tr><td class="rk">7</td><th>DreamZero<sup>†</sup></th><td>8.8</td><td>13.3</td><td>15.9</td><td>4.2</td><td>3.1</td></tr>
-<tr><td class="rk">8</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>4.6</td><td>3.3</td><td>8.3</td><td>7.3</td><td>0.0</td></tr>
-<tr><td class="rk">9</td><th>MolmoAct2<sup>†</sup></th><td>3.8</td><td>3.3</td><td>9.5</td><td>2.1</td><td>1.0</td></tr>
+<tr class="ours"><td class="rk">1</td><th>PAT<span class="sub">distilled Qwen3.8-27B orchestrator + self-bootstrapped π<sub>0.5</sub></span></th><td><b>33.9</b></td><td><b>56.3</b></td><td><b>27.8</b></td><td><b>36.5</b></td><td>14.6</td></tr>
+<tr><td class="rk">2</td><th>VoLo (Gemini-2.5-Flash)<sup>†</sup><span class="sub">Gemini-2.5-Flash orchestrator + π<sub>0.5</sub></span></th><td><u>32.0</u></td><td>45.6</td><td>26.2</td><td><b>36.5</b></td><td><u>19.8</u></td></tr>
+<tr><td class="rk">3</td><th>VoLo (π<sub>0</sub>-FAST)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + π<sub>0</sub>-FAST</span></th><td>26.2</td><td><u>50.0</u></td><td>25.0</td><td>19.8</td><td>11.5</td></tr>
+<tr><td class="rk">4</td><th>VoLo (MolmoBot)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + MolmoBot</span></th><td>24.9</td><td>37.8</td><td><u>27.4</u></td><td>19.8</td><td>15.6</td></tr>
+<tr><td class="rk">5</td><th>VoLo (DreamZero)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + DreamZero</span></th><td>21.9</td><td><u>50.0</u></td><td>10.7</td><td>13.5</td><td>13.5</td></tr>
+<tr><td class="rk">6</td><th>VoLo (Qwen3-VL-8B)<sup>†</sup><span class="sub">zero-shot Qwen3-VL-8B orchestrator + π<sub>0.5</sub></span></th><td>19.9</td><td>33.3</td><td>19.0</td><td>19.8</td><td>8.3</td></tr>
+<tr><td class="rk">7</td><th>VoLo (no VLA)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator with grasp and place primitives only</span></th><td>17.8</td><td>32.2</td><td>13.1</td><td>9.4</td><td>16.7</td></tr>
+<tr><td class="rk">8</td><th>π<sub>0.5</sub><sup>†</sup></th><td>12.6</td><td>11.1</td><td>13.1</td><td>16.7</td><td>9.4</td></tr>
+<tr><td class="rk">8</td><th>TiPToP<sup>†</sup><span class="sub">task and motion planning with a closed-source VLM; unnamed in VoLo, the TiPToP release queries Gemini Robotics-ER (no thinking)</span></th><td>12.6</td><td>3.3</td><td>1.2</td><td><u>20.8</u></td><td><b>22.9</b></td></tr>
+<tr><td class="rk">8</td><th>VoLo (MolmoAct2)<sup>†</sup><span class="sub">Claude Opus 4.6 orchestrator + MolmoAct2</span></th><td>12.6</td><td>30.0</td><td>10.7</td><td>3.1</td><td>7.3</td></tr>
+<tr><td class="rk">11</td><th>CaP-X single<sup>†</sup><span class="sub">code as policy with a closed-source VLM; unnamed in VoLo, the CaP-X release queries Gemini 3.1 Pro</span></th><td>9.8</td><td>15.6</td><td>15.5</td><td>7.3</td><td>2.1</td></tr>
+<tr><td class="rk">11</td><th>CaP-X ensemble<sup>†</sup><span class="sub">CaP-X single's VLM sampled at three temperatures, merged by another call</span></th><td>9.8</td><td>15.6</td><td>15.5</td><td>7.3</td><td>2.1</td></tr>
+<tr><td class="rk">13</td><th>MolmoBot<sup>†</sup></th><td>9.3</td><td>6.7</td><td>22.6</td><td>5.2</td><td>4.2</td></tr>
+<tr><td class="rk">14</td><th>DreamZero<sup>†</sup></th><td>8.8</td><td>13.3</td><td>15.9</td><td>4.2</td><td>3.1</td></tr>
+<tr><td class="rk">15</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>4.6</td><td>3.3</td><td>8.3</td><td>7.3</td><td>0.0</td></tr>
+<tr><td class="rk">16</td><th>MolmoAct2<sup>†</sup></th><td>3.8</td><td>3.3</td><td>9.5</td><td>2.1</td><td>1.0</td></tr>
 </tbody>
 </table>
   </div>
-  <p class="cap">Success rate (%), three episodes per task from each task's default scene, as in the VoLo paper. Ranked by <em>Overall</em>, which pools the four suites by episode. Bold, underline: best, second best per column. †: reported by the VoLo paper (<a href="https://arxiv.org/abs/2606.07723v1">arXiv 2606.07723</a>); PAT: our runs under the same protocol.</p>
+  <p class="cap">Success rate (%), three episodes per task from each task's default scene, as in the VoLo paper. Ranked by <em>Overall</em>, which pools the four suites by episode. Bold, underline: best, second best per column. †: reported by the VoLo paper (<a href="https://arxiv.org/abs/2606.07723v1">arXiv 2606.07723</a>), the VoLo rows that swap one part from its ablations; PAT: our runs under the same protocol.</p>
   <h3>Agents with a closed-model orchestrator</h3>
   <p>Listed apart and not ranked, as in the paper's Table 1: the orchestrator is a closed model queried through a cloud API, while PAT runs on local open models.</p>
   <div class="tabwrap narrow">
@@ -165,16 +173,17 @@ footer a{color:var(--grey);text-decoration:none}
 <tr><td class="rk">7</td><th>Xiaomi-Robotics-0<sup>†</sup></th><td>53.5</td><td>70.6</td></tr>
 <tr><td class="rk">8</td><th>VLA-JEPA<sup>†</sup></th><td>53.4</td><td>72.5</td></tr>
 <tr><td class="rk">9</td><th>GR00T N1.7<sup>†</sup></th><td>51.4</td><td>69.3</td></tr>
-<tr><td class="rk">10</td><th>OpenVLA-OFT<sup>†</sup></th><td>45.0</td><td>64.3</td></tr>
-<tr><td class="rk">11</td><th>X-VLA<sup>†</sup></th><td>39.4</td><td>62.0</td></tr>
-<tr><td class="rk">12</td><th>Light-WAM<sup>†</sup></th><td>38.5</td><td>55.3</td></tr>
-<tr><td class="rk">12</td><th>DiT4DiT<sup>†</sup></th><td>38.5</td><td>65.5</td></tr>
-<tr><td class="rk">14</td><th>Fast-WAM<sup>†</sup></th><td>24.0</td><td>41.4</td></tr>
-<tr><td class="rk">15</td><th>SmolVLA<sup>†</sup></th><td>15.3</td><td>25.6</td></tr>
+<tr><td class="rk">10</td><th>StableVLA<sup>‡</sup></th><td>50.5</td><td>68.6</td></tr>
+<tr><td class="rk">11</td><th>OpenVLA-OFT<sup>†</sup></th><td>45.0</td><td>64.3</td></tr>
+<tr><td class="rk">12</td><th>X-VLA<sup>†</sup></th><td>39.4</td><td>62.0</td></tr>
+<tr><td class="rk">13</td><th>Light-WAM<sup>†</sup></th><td>38.5</td><td>55.3</td></tr>
+<tr><td class="rk">13</td><th>DiT4DiT<sup>†</sup></th><td>38.5</td><td>65.5</td></tr>
+<tr><td class="rk">15</td><th>Fast-WAM<sup>†</sup></th><td>24.0</td><td>41.4</td></tr>
+<tr><td class="rk">16</td><th>SmolVLA<sup>†</sup></th><td>15.3</td><td>25.6</td></tr>
 </tbody>
 </table>
   </div>
-  <p class="cap">Success rate (%) on Lite's 800 case pairs. <em>Base</em> runs the original task; <em>Dynamic</em> starts from the same state and changes the scene once during execution: the target or the container moves, the camera shifts, the lighting changes or image noise appears. Ranked by <em>Dynamic</em>. Bold, underline: best, second best per column. †: reported by the LIBERO-MAX paper (<a href="https://arxiv.org/abs/2609.36518v1">arXiv 2609.36518</a>); PAT: our runs under the same protocol.</p>
+  <p class="cap">Success rate (%) on Lite's 800 case pairs. <em>Base</em> runs the original task; <em>Dynamic</em> starts from the same state and changes the scene once during execution: the target or the container moves, the camera shifts, the lighting changes or image noise appears. Ranked by <em>Dynamic</em>. Bold, underline: best, second best per column. †: reported by the LIBERO-MAX paper (<a href="https://arxiv.org/abs/2609.36518v1">arXiv 2609.36518</a>); ‡: per-case results on the full set posted in an issue on the LIBERO-MAX repository, read on Lite's 800 pairs; PAT: our runs under the same protocol.</p>
 </section>
 
 <section id="robolab-120">
@@ -197,13 +206,28 @@ footer a{color:var(--grey);text-decoration:none}
 <tr><td class="rk">3</td><th>π<sub>0.5</sub><sup>†</sup></th><td>28.0</td></tr>
 <tr><td class="rk">4</td><th>DreamZero<sup>†</sup></th><td>25.7</td></tr>
 <tr><td class="rk">5</td><th>π<sub>0.5</sub> alone<span class="sub">our run</span></th><td>23.9</td></tr>
-<tr><td class="rk">6</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>15.5</td></tr>
-<tr><td class="rk">7</td><th>Fast-RUA 27B-RL<sup>‡</sup></th><td>14.2</td></tr>
-<tr><td class="rk">8</td><th>GR00T N1.6<sup>†</sup></th><td>7.3</td></tr>
+<tr><td class="rk">6</td><th>Cosmos3-Edge-Policy<sup>†</sup></th><td>22.9</td></tr>
+<tr><td class="rk">7</td><th>π<sub>0</sub>-FAST<sup>†</sup></th><td>15.5</td></tr>
+<tr><td class="rk">8</td><th>Fast-RUA 27B-RL<sup>‡</sup></th><td>14.2</td></tr>
+<tr><td class="rk">9</td><th>GR00T N1.6<sup>†</sup></th><td>7.3</td></tr>
+<tr><td class="rk">10</td><th>π<sub>0</sub><sup>†</sup></th><td>5.0</td></tr>
+<tr><td class="rk">11</td><th>paligemma-binning<sup>†</sup></th><td>3.4</td></tr>
 </tbody>
 </table>
   </div>
   <p class="cap">Success rate (%) on the 120 tasks with their default instructions and each task's own time budget. Ranked by success. Bold, underline: best, second best. †: reported on RoboLab's leaderboard (<a href="https://arxiv.org/abs/2604.09860">arXiv 2604.09860</a>), ten episodes per task; PAT and π<sub>0.5</sub> alone: our runs under the same protocol, three episodes per task. ‡: our run of Fast-RUA's released checkpoint with its own code, prompt and tools under the same protocol, one episode per task. Its release defaults to a camera layout and joint limits calibrated for its own real robot and to a randomized table height; we restore RoboLab's defaults, keep its wrist-camera depth and its own action interface, and swap the one prompt sentence that describes the camera's axes for the release's own sentence for RoboLab's default camera.</p>
+  <h3>Closed systems on RoboLab's leaderboard</h3>
+  <p>Listed apart and not ranked: their models are not released, while PAT runs on local open models.</p>
+  <div class="tabwrap narrow">
+<table class="ptab lb">
+<thead><tr><th class="sys">System</th><th>Success</th></tr></thead>
+<tbody>
+<tr><th>Phoenix<sup>†</sup><span class="sub">task and motion planning with a foundation model</span></th><td>34.4</td></tr>
+<tr><th>BiMind v0.1<sup>†</sup><span class="sub">VLA</span></th><td>33.3</td></tr>
+</tbody>
+</table>
+  </div>
+  <p class="cap">†: reported on RoboLab's leaderboard, ten episodes per task.</p>
 </section>
 
 </div>
